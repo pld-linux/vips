@@ -9,7 +9,7 @@ Summary:	A fast image processing library with low memory needs
 Summary(pl.UTF-8):	Szybka, mająca małe wymagania pamięciowe biblioteka przetwarzania obrazów
 Name:		vips
 Version:	8.18.5
-Release:	2
+Release:	3
 License:	LGPL v2+
 Group:		Libraries
 #Source0Download: https://github.com/libvips/libvips/tags
@@ -66,6 +66,7 @@ BuildRequires:	rpmbuild(find_lang) >= 1.32
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	sed >= 4.0
 BuildRequires:	zlib-devel >= 0.4
+Requires:	libvips%{?_isa} = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		lib_ver		8.18
@@ -182,6 +183,7 @@ Requires:	libjxl-devel >= 0.9
 Requires:	librsvg-devel >= 2.46
 %{?with_libspng:Requires:	libspng-devel >= 0.7}
 Requires:	libtiff-devel >= 4.7.0
+Requires:	libvips%{?_isa} = %{version}-%{release}
 Requires:	libwebp-devel >= 0.6
 Requires:	matio-devel
 Requires:	openjpeg2-devel >= 2.4
@@ -201,6 +203,7 @@ Pliki nagłówkowe biblioteki VIPS.
 Summary:	Static VIPS library
 Summary(pl.UTF-8):	Statyczna biblioteka VIPS
 Group:		Development/Libraries
+Requires:	libvips-devel%{?_isa} = %{version}-%{release}
 Obsoletes:	vips-static < 8.7
 
 %description -n libvips-static
@@ -215,6 +218,7 @@ Summary(pl.UTF-8):	API języka Vala do biblioteki VIPS
 Group:		Development/Libraries
 Requires:	libvips-devel = %{version}-%{release}
 Requires:	vala
+BuildArch:	noarch
 
 %description -n vala-libvips
 Vala API for VIPS library.
@@ -240,7 +244,7 @@ dokumentacji projektu VIPS.
 Summary:	C++ API for VIPS 8 image processing library
 Summary(pl.UTF-8):	API C++ do biblioteki przetwarzania obrazów VIPS 8
 Group:		Libraries
-Requires:	libvips = %{version}-%{release}
+Requires:	libvips%{?_isa} = %{version}-%{release}
 
 %description -n libvips-cpp8
 C++ API for VIPS 8 image processing library.
@@ -252,8 +256,8 @@ API C++ do biblioteki przetwarzania obrazów VIPS 8.
 Summary:	C++ API for VIPS 8 image processing library - header files
 Summary(pl.UTF-8):	API C++ do biblioteki przetwarzania obrazów VIPS 8 - pliki nagłówkowe
 Group:		Development/Libraries
-Requires:	libvips-cpp8 = %{version}-%{release}
-Requires:	libvips-devel = %{version}-%{release}
+Requires:	libvips-cpp8%{?_isa} = %{version}-%{release}
+Requires:	libvips-devel%{?_isa} = %{version}-%{release}
 
 %description -n libvips-cpp8-devel
 C++ API for VIPS 8 image processing library - header files.
@@ -265,7 +269,7 @@ API C++ do biblioteki przetwarzania obrazów VIPS 8 - pliki nagłówkowe.
 Summary:	C++ API for VIPS 8 image processing library - static library
 Summary(pl.UTF-8):	API C++ do biblioteki przetwarzania obrazów VIPS 8 - biblioteka statyczna
 Group:		Development/Libraries
-Requires:	libvips-cpp8-devel = %{version}-%{release}
+Requires:	libvips-cpp8-devel%{?_isa} = %{version}-%{release}
 
 %description -n libvips-cpp8-static
 C++ API for VIPS 8 image processing library - static library.
