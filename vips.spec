@@ -8,13 +8,13 @@
 Summary:	A fast image processing library with low memory needs
 Summary(pl.UTF-8):	Szybka, mająca małe wymagania pamięciowe biblioteka przetwarzania obrazów
 Name:		vips
-Version:	8.18.5
-Release:	3
+Version:	8.18.8
+Release:	1
 License:	LGPL v2+
 Group:		Libraries
 #Source0Download: https://github.com/libvips/libvips/tags
 Source0:	https://github.com/libvips/libvips/archive/v%{version}/libvips-%{version}.tar.gz
-# Source0-md5:	b226ab01cecd398dce08986b14f69dca
+# Source0-md5:	ae70902ee555d6189a2f65b93a48a528
 URL:		https://www.libvips.org/
 BuildRequires:	ImageMagick-devel >= 1:7.0
 BuildRequires:	OpenEXR-devel >= 1.2.2
@@ -37,20 +37,21 @@ BuildRequires:	lcms2-devel >= 2
 BuildRequires:	libarchive-devel >= 3.0.0
 BuildRequires:	libexif-devel >= 0.6.23
 BuildRequires:	libgsf-devel >= 1.14.31
-BuildRequires:	libheif-devel >= 1.7.0
+BuildRequires:	libheif-devel >= 1.20.0
 # or quantizr (libimagequant is preferred)
 BuildRequires:	libimagequant-devel
 BuildRequires:	libjpeg-devel
 BuildRequires:	libjxl-devel >= 0.9
 BuildRequires:	libltdl-devel
 %{!?with_libspng:BuildRequires:	libpng-devel >= 2:1.2.9}
+BuildRequires:	libraw-devel >= 0.14
 BuildRequires:	librsvg-devel >= 2.46
 %{?with_libspng:BuildRequires:	libspng >= 0.7}
 BuildRequires:	libstdc++-devel >= 6:5
 BuildRequires:	libtiff-devel >= 4.7.0
 BuildRequires:	libultrahdr-devel
 BuildRequires:	libwebp-devel >= 0.6
-BuildRequires:	libxml2-devel
+BuildRequires:	libxml2-devel >= 2.0
 BuildRequires:	matio-devel
 BuildRequires:	meson >= 0.55
 BuildRequires:	nifticlib-devel >= 3.0.0
@@ -58,7 +59,7 @@ BuildRequires:	ninja >= 1.5
 BuildRequires:	openjpeg2-devel >= 2.4
 BuildRequires:	openslide-devel >= 3.4.0
 %{?with_pandoc:BuildRequires:	pandoc >= 2}
-BuildRequires:	pango-devel >= 1:1.32.6
+BuildRequires:	pango-devel >= 1:1.38.0
 BuildRequires:	poppler-glib-devel >= 0.16.0
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
@@ -108,26 +109,27 @@ Ten pakiet zawiera narzędzia oparte na bibliotece libvips.
 Summary:	VIPS image processing library
 Summary(pl.UTF-8):	Biblioteka przetwarzania obrazów VIPS
 Group:		Libraries
-Requires:	ImageMagick-libs >= 1:7.0
-Requires:	OpenEXR >= 1.2.2
-Requires:	cairo >= 1.2
-Requires:	cgif >= 0.2.0
-Requires:	glib2 >= 1:2.62
-Requires:	highway >= 1.0.5
-Requires:	libexif >= 0.6.23
-Requires:	libgsf >= 1.14.31
-Requires:	libheif >= 1.7.0
-Requires:	libjxl >= 0.9
-%{!?with_libspng:Requires:	libpng >= 2:1.2.9}
-Requires:	librsvg >= 2.46
-%{?with_libspng:Requires:	libspng >= 0.7}
-Requires:	libtiff >= 4.7.0
-Requires:	libwebp >= 0.6
-Requires:	openjpeg2 >= 2.4
-Requires:	openslide >= 3.4.0
-Requires:	pango >= 1:1.32.6
-Requires:	poppler-glib >= 0.16.0
-Requires:	zlib >= 0.4
+Requires:	ImageMagick-libs%{?_isa} >= 1:7.0
+Requires:	OpenEXR%{?_isa} >= 1.2.2
+Requires:	cairo%{?_isa} >= 1.2
+Requires:	cgif%{?_isa} >= 0.2.0
+Requires:	glib2%{?_isa} >= 1:2.62
+Requires:	highway%{?_isa} >= 1.0.5
+Requires:	libexif%{?_isa} >= 0.6.23
+Requires:	libgsf%{?_isa} >= 1.14.31
+Requires:	libheif%{?_isa} >= 1.20.0
+Requires:	libjxl%{?_isa} >= 0.9
+%{!?with_libspng:Requires:	libpng%{?_isa} >= 2:1.2.9}
+Requires:	libraw%{?_isa} >= 0.14
+Requires:	librsvg%{?_isa} >= 2.46
+%{?with_libspng:Requires:	libspng%{?_isa} >= 0.7}
+Requires:	libtiff%{?_isa} >= 4.7.0
+Requires:	libwebp%{?_isa} >= 0.6
+Requires:	openjpeg2%{?_isa} >= 2.4
+Requires:	openslide%{?_isa} >= 3.4.0
+Requires:	pango%{?_isa} >= 1:1.38.0
+Requires:	poppler-glib%{?_isa} >= 0.16.0
+Requires:	zlib%{?_isa} >= 0.4
 
 %description -n libvips
 libvips is a demand-driven, horizontally threaded image processing
@@ -162,35 +164,30 @@ formaty takie jak DICOM.
 Summary:	Header files for VIPS library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki VIPS
 Group:		Development/Libraries
-Requires:	ImageMagick-devel >= 1:7.0
-Requires:	OpenEXR-devel >= 1.2.2
-Requires:	cairo-devel >= 1.2
-Requires:	cfitsio-devel
-Requires:	cgif-devel >= 0.2.0
-Requires:	expat-devel >= 1.95
-Requires:	fftw3-devel >= 3.0.0
-Requires:	fontconfig-devel
-Requires:	glib2-devel >= 1:2.62
-Requires:	highway-devel >= 1.0.5
-Requires:	lcms2-devel >= 2
-Requires:	libexif-devel >= 0.6.23
-Requires:	libgsf-devel >= 1.14.31
-Requires:	libheif-devel >= 1.7.0
-Requires:	libimagequant-devel
-Requires:	libjpeg-devel
-Requires:	libjxl-devel >= 0.9
-%{!?with_libspng:Requires:	libpng-devel >= 2:1.2.9}
-Requires:	librsvg-devel >= 2.46
-%{?with_libspng:Requires:	libspng-devel >= 0.7}
-Requires:	libtiff-devel >= 4.7.0
+Requires:	OpenEXR-devel%{?_isa} >= 1.2.2
+Requires:	cairo-devel%{?_isa} >= 1.2
+Requires:	cfitsio-devel%{?_isa}
+Requires:	cgif-devel%{?_isa} >= 0.2.0
+Requires:	expat-devel%{?_isa} >= 1.95
+Requires:	fftw3-devel%{?_isa} >= 3.0.0
+Requires:	fontconfig-devel%{?_isa}
+Requires:	glib2-devel%{?_isa} >= 1:2.62
+Requires:	highway-devel%{?_isa} >= 1.0.5
+Requires:	lcms2-devel%{?_isa} >= 2
+Requires:	libexif-devel%{?_isa} >= 0.6.23
+Requires:	libgsf-devel%{?_isa} >= 1.14.31
+Requires:	libimagequant-devel%{?_isa}
+Requires:	libjpeg-devel%{?_isa}
+%{!?with_libspng:Requires:	libpng-devel%{?_isa} >= 2:1.2.9}
+Requires:	librsvg-devel%{?_isa} >= 2.46
+%{?with_libspng:Requires:	libspng-devel%{?_isa} >= 0.7}
+Requires:	libtiff-devel%{?_isa} >= 4.7.0
 Requires:	libvips%{?_isa} = %{version}-%{release}
-Requires:	libwebp-devel >= 0.6
-Requires:	matio-devel
-Requires:	openjpeg2-devel >= 2.4
-Requires:	openslide-devel >= 3.4.0
-Requires:	pango-devel >= 1:1.32.6
-Requires:	poppler-glib-devel >= 0.16.0
-Requires:	zlib-devel >= 0.4
+Requires:	libwebp-devel%{?_isa} >= 0.6
+Requires:	matio-devel%{?_isa}
+Requires:	openjpeg2-devel%{?_isa} >= 2.4
+Requires:	pango-devel%{?_isa} >= 1:1.38.0
+Requires:	zlib-devel%{?_isa} >= 0.4
 Obsoletes:	vips-devel < 8.7
 
 %description -n libvips-devel
@@ -327,6 +324,7 @@ Dokumentacja API C++ biblioteki VIPS 8.
 	-Dorc=enabled \
 	-Dpangocairo=enabled \
 	-Dpdfium=disabled \
+	-Dpng=enabled \
 	-Dpoppler=enabled \
 	-Dpoppler-module=enabled \
 	-Dquantizr=disabled \
